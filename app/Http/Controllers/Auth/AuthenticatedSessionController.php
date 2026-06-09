@@ -28,7 +28,13 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('dashboard', absolute: false));
+        $user = Auth::user();
+
+        if (empty($user->secret_2fa)) {
+            return redirect()->route('2fa.enable');
+        }
+
+        return redirect()->route('2fa.form');
     }
 
     /**
